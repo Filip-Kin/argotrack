@@ -170,6 +170,24 @@ app.get('/roster', async (req: Request, res: Response) => {
     }
 });
 
+// Read-only PIN lookup for argoparts (shared-key gated).
+app.get('/member', async (req: Request, res: Response) => {
+    const key = process.env.ARGOPARTS_KEY;
+    if (!key || req.get('X-Argoparts-Key') !== key) {
+        return res.status(403).json({ error: 'Forbidden' });
+    }
+    const pin = String(req.query.pin ?? '').trim();
+    if (!pin) return res.status(404).json({ error: 'PIN not found' });
+    try {
+        const member = await getMember(pin);
+        if (!member) return res.status(404).json({ error: 'PIN not found' });
+        return res.json({ name: member.name, pin: member.pin, role: member.role });
+    } catch (e: any) {
+        console.error('[member error]', e?.message || e);
+        return res.status(502).json({ error: 'Roster unavailable' });
+    }
+});
+
 // Coach seasons list (for the report date presets).
 app.get('/seasons', async (req: Request, res: Response) => {
     if (!requireCoach(req, res)) return;

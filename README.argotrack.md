@@ -61,6 +61,7 @@ marks are the only thing kept from the tab itself.
 | `GET /volunteer/cancel?pin=&signupId=` | Cancel one of the student's own sign-ups. |
 | `GET /stats?pin=` | Mentor PIN only: attendance by person and month, hours by session type. |
 | `GET /mentor/roster?mentorPin=` | Mentor PIN only: roster with in/out status. |
+| `GET /member?pin=` | Header `X-Argoparts-Key` (env `ARGOPARTS_KEY`): returns `{ name, pin, role }` for a PIN; 404 if unknown. |
 | `GET /report`, `/roster`, `/seasons`, `/checklist`, `/signoutall`, `/signout`, `/volunteer/roster`, `/rollover`, `/rollover/status` | Coach password (`?password=`). |
 | `GET /health` | Reads one cell. 200 when the sheet is reachable, 503 when not. |
 | `GET /version` | Running commit and uptime. |
